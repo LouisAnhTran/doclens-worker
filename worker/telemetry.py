@@ -47,7 +47,7 @@ def set_up():
     handler = logging.StreamHandler()
     handler.setFormatter(JsonFormatter())
     logging.basicConfig(level=logging.INFO, handlers=[handler], force=True)
-    for name in ("httpx", "aio_pika", "aiormq"):
+    for name in ("httpx", "httpx2", "aio_pika", "aiormq"):
         logging.getLogger(name).setLevel(logging.WARNING)
 
     resource = Resource.create({"service.name": SERVICE})
