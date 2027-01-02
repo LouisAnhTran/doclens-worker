@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Extraction job message",
+  "description": "Published by the API to exchange 'doclens' with routing key 'extraction.jobs'. Consumed by the worker.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "traceparent": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "W3C trace context, so one trace covers upload and extraction"
+    }
+  },
+  "required": [
+    "version",
+    "job_id"
+  ],
+  "additionalProperties": false
+}
